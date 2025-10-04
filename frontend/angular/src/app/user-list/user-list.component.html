@@ -1,0 +1,90 @@
+<div class="user-list-container">
+  <div class="header-section">
+    <h2>User Management</h2>
+    <button class="btn btn-primary" (click)="loadUsers()" [disabled]="isLoading">
+      {{ isLoading ? 'Loading...' : 'Refresh' }}
+    </button>
+  </div>
+
+  <div class="error-message" *ngIf="error">
+    {{ error }}
+  </div>
+
+  <div class="create-user-section">
+    <h3>Add New User</h3>
+    <form (ngSubmit)="createUser()" class="create-form">
+      <div class="form-group">
+        <input 
+          type="text" 
+          [(ngModel)]="newUser.name" 
+          name="name"
+          placeholder="Name" 
+          class="form-input"
+          required
+        >
+      </div>
+      <div class="form-group">
+        <input 
+          type="email" 
+          [(ngModel)]="newUser.email" 
+          name="email"
+          placeholder="Email" 
+          class="form-input"
+          required
+        >
+      </div>
+      <button type="submit" class="btn btn-success" [disabled]="isLoading">
+        {{ isLoading ? 'Creating...' : 'Create User' }}
+      </button>
+    </form>
+  </div>
+
+  <div class="users-section">
+    <h3>Users ({{ users.length }})</h3>
+    <div class="users-grid" *ngIf="users.length > 0; else noUsers">
+      <div class="user-card" *ngFor="let user of users">
+        <div class="user-info" *ngIf="editingUser?.id !== user.id">
+          <h4>{{ user.name }}</h4>
+          <p>{{ user.email }}</p>
+          <div class="user-actions">
+            <button class="btn btn-sm btn-warning" (click)="startEdit(user)">
+              Edit
+            </button>
+            <button class="btn btn-sm btn-danger" (click)="deleteUser(user)">
+              Delete
+            </button>
+          </div>
+        </div>
+        
+        <div class="edit-form" *ngIf="editingUser && editingUser.id === user.id">
+          <input 
+            type="text" 
+            [(ngModel)]="editingUser.name" 
+            class="form-input"
+            placeholder="Name"
+          >
+          <input 
+            type="email" 
+            [(ngModel)]="editingUser.email" 
+            class="form-input"
+            placeholder="Email"
+          >
+          <div class="edit-actions">
+            <button class="btn btn-sm btn-success" (click)="updateUser()" [disabled]="isLoading">
+              {{ isLoading ? 'Saving...' : 'Save' }}
+            </button>
+            <button class="btn btn-sm btn-secondary" (click)="cancelEdit()">
+              Cancel
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <ng-template #noUsers>
+      <div class="no-users">
+        <p>No users found. Create your first user above!</p>
+      </div>
+    </ng-template>
+  </div>
+</div>
